@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question {{ question_number }} | QuizZone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">QuizZone<span>.</span></a>
+        <span class="nav-label">LEARN • PLAY • GROW</span>
+    </nav>
+
+    <main class="quiz-wrapper">
+        <div class="quiz-top">
+            <div>
+                <span class="eyebrow">YOUR KNOWLEDGE, YOUR CHALLENGE</span>
+                <h1>Online Quiz</h1>
+            </div>
+            <div class="timer">{{ question_number }} / {{ total_questions }}</div>
+        </div>
+
+        <div class="timer-track" aria-label="Quiz progress">
+            <div id="timer-bar" style="width: {{ progress }}%"></div>
+        </div>
+
+        <form action="{{ url_for('quiz') }}" method="POST">
+            <section class="question-card">
+                <div class="question-number">QUESTION {{ question_number }} OF {{ total_questions }}</div>
+                <h2>{{ question.question }}</h2>
+                <div class="options">
+                    {% for option in question.options %}
+                    <label class="option">
+                        <input type="radio" name="answer" value="{{ option }}" required>
+                        <span>{{ option }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </section>
+            <button type="submit" class="btn submit-btn">
+                {% if question_number == total_questions %}Finish Quiz{% else %}Submit Answer &amp; Continue{% endif %}
+                <span>→</span>
+            </button>
+        </form>
+        <p><a href="/">Back to Home</a></p>
+    </main>
+    <footer>© 2026 QuizZone · Built with Python, Flask, HTML &amp; CSS</footer>
+</body>
+</html>

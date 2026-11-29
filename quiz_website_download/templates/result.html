@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result | QuizZone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">QuizZone<span>.</span></a>
+        <span class="nav-label">LEARN • PLAY • GROW</span>
+    </nav>
+    <main class="card">
+        <h1>Quiz Completed!</h1>
+        <h2>Your Score: {{ score }} / {{ total }}</h2>
+        <p>You scored {{ percentage }}%.</p>
+        <a href="{{ url_for('quiz', restart=1) }}" class="btn">Try Again <span>↻</span></a>
+        <a href="/" class="btn">Home</a>
+    </main>
+    <footer>© 2026 QuizZone · Built with Python, Flask, HTML &amp; CSS</footer>
+</body>
+</html>

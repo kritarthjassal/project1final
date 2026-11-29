@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizZone | Home</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">QuizZone<span>.</span></a>
+
+        <span class="nav-label">LEARN • PLAY • GROW</span>
+
+    </nav>
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">YOUR KNOWLEDGE, YOUR CHALLENGE</span>
+
+            <h1>Challenge your<br><span>brilliant mind.</span></h1>
+
+            <p>Test your web development knowledge, beat the clock,
+
+               and discover what you know.</p>
+
+            <a href="/quiz" class="btn">Start Quiz <span>→</span></a>
+
+            <div class="hero-stats">
+
+                <div><strong>15</strong><small>Questions</small></div>
+
+                <div><strong>60s</strong><small>Time limit</small></div>
+
+                <div><strong>100%</strong><small>Focus</small></div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-art">
+
+            <div class="art-circle">
+
+                <div class="art-icon">✦</div>
+
+                <div class="art-card">
+
+                    <span class="mini-label">DAILY CHALLENGE</span>
+
+                    <h2>Ready to<br>level up?</h2>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"></div>
+
+                    </div>
+
+                    <p>Every question counts.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>© 2026 QuizZone · Built with Python & Flask</footer>
+
+</body>
+
+</html>
